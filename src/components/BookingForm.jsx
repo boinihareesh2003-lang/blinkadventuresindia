@@ -352,7 +352,7 @@ resetForm();
         <div className="mb-8 text-center">
           <p className="text-sm uppercase tracking-[0.24em] text-[#FF9800]">Book Your Adventure</p>
           <h1 className="mt-3 text-4xl font-bold text-white">
-            Complete Your Booking
+            conform Your Booking
           </h1>
           <p className="mt-4 text-slate-400">
             Fill in your details and we'll get you started on an unforgettable journey.
