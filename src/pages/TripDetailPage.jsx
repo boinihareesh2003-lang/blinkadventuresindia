@@ -94,9 +94,16 @@ function TripDetailPage() {
             <SectionHeading title="About this trip" subtitle={trip.about} compact />
             <div className="rounded-[2rem] border border-slate-800 bg-slate-900/90 p-8">
               <div className="grid gap-6 sm:grid-cols-2">
+                {trip.showDayNumbers === false && (
+                  <div className="sm:col-span-2">
+                    <p className="text-sm uppercase tracking-[0.24em] text-[#FF9800]">Itinerary</p>
+                  </div>
+                )}
                 {trip.itinerary.map((step, index) => (
                   <article key={step.title} className="rounded-[1.75rem] bg-slate-950 p-6">
-                    <p className="text-sm uppercase tracking-[0.24em] text-[#FF9800]">Day {index + 1}</p>
+                    {trip.showDayNumbers !== false && (
+                      <p className="text-sm uppercase tracking-[0.24em] text-[#FF9800]">Day {index + 1}</p>
+                    )}
                     <h3 className="mt-3 text-xl font-semibold text-white">{step.title}</h3>
                     <p className="mt-2 text-sm leading-6 text-slate-400">{step.description}</p>
                   </article>
