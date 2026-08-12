@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
+
 Disallow: /admin
 Disallow: /admin-login
 
-Sitemap: https://blinkadventuresindia.com/sitemap.xml
+Sitemap: https://blink-adventures.vercel.app/sitemap.xml
