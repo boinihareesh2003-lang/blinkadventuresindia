@@ -18,7 +18,7 @@ function OneDayTripsPage() {
     "publisher": {
       "@type": "TravelAgency",
       "name": "Blink Adventures India",
-      "url": "https://blinkadventuresindia.com"
+      "url": "https://blink-adventures.vercel.app"
     }
   };
 
@@ -30,13 +30,13 @@ function OneDayTripsPage() {
         "@type": "ListItem",
         "position": 1,
         "name": "Home",
-        "item": "https://blinkadventuresindia.com/"
+        "item": "https://blink-adventures.vercel.app/"
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "One Day Trips",
-        "item": "https://blinkadventuresindia.com/one-day-trips-from-hyderabad"
+        "item": "https://blink-adventures.vercel.app/one-day-trips-from-hyderabad"
       }
     ]
   };

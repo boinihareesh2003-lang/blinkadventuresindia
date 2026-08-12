@@ -53,7 +53,7 @@ function TripDetailPage() {
     "@context": "https://schema.org/",
     "@type": "Product",
     "name": trip.title,
-    "image": `https://blinkadventuresindia.com${trip.image.startsWith('http') ? '' : ''}${trip.image}`,
+    "image": `https://blink-adventures.vercel.app${trip.image.startsWith('http') ? '' : ''}${trip.image}`,
     "description": trip.subtitle || trip.about,
     "brand": {
       "@type": "Brand",
@@ -65,7 +65,7 @@ function TripDetailPage() {
       "price": productPrice || 0,
       "itemCondition": "https://schema.org/NewCondition",
       "availability": "https://schema.org/InStock",
-      "url": `https://blinkadventuresindia.com/trips/${tripId}`
+      "url": `https://blink-adventures.vercel.app/trips/${tripId}`
     }
   };
 
@@ -77,19 +77,19 @@ function TripDetailPage() {
         "@type": "ListItem",
         "position": 1,
         "name": "Home",
-        "item": "https://blinkadventuresindia.com/"
+        "item": "https://blink-adventures.vercel.app/"
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "Trips",
-        "item": "https://blinkadventuresindia.com/trips"
+        "item": "https://blink-adventures.vercel.app/trips"
       },
       {
         "@type": "ListItem",
         "position": 3,
         "name": trip.title,
-        "item": `https://blinkadventuresindia.com/trips/${tripId}`
+        "item": `https://blink-adventures.vercel.app/trips/${tripId}`
       }
     ]
   };
@@ -103,7 +103,7 @@ function TripDetailPage() {
       <SEO
         title={metaTitle}
         description={metaDescription}
-        ogImage={trip.image.startsWith('http') ? trip.image : `https://blinkadventuresindia.com${trip.image}`}
+        ogImage={trip.image.startsWith('http') ? trip.image : `https://blink-adventures.vercel.app${trip.image}`}
         schema={[tripSchema, breadcrumbSchema]}
       />
 

@@ -18,7 +18,7 @@ function WeekendTripsPage() {
     "publisher": {
       "@type": "TravelAgency",
       "name": "Blink Adventures India",
-      "url": "https://blinkadventuresindia.com"
+      "url": "https://blink-adventures.vercel.app"
     }
   };
 
@@ -30,13 +30,13 @@ function WeekendTripsPage() {
         "@type": "ListItem",
         "position": 1,
         "name": "Home",
-        "item": "https://blinkadventuresindia.com/"
+        "item": "https://blink-adventures.vercel.app/"
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "Weekend Trips",
-        "item": "https://blinkadventuresindia.com/weekend-trips-from-hyderabad"
+        "item": "https://blink-adventures.vercel.app/weekend-trips-from-hyderabad"
       }
     ]
   };

@@ -3,7 +3,7 @@ import { useLocation } from 'react-router-dom';
 
 const defaultTitle = "Blink Adventures India | Trips & Travel Packages from Hyderabad";
 const defaultDescription = "Blink Adventures India offers curated group trips, weekend getaways, one-day trips and travel packages from Hyderabad to Telangana, Karnataka, Kerala, Goa, Kashmir, Himachal Pradesh and other destinations across India.";
-const defaultCanonicalDomain = "https://blinkadventuresindia.com";
+const defaultCanonicalDomain = "https://blink-adventures.vercel.app";
 
 function SEO({
   title = defaultTitle,

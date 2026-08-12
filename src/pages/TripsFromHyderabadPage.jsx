@@ -16,7 +16,7 @@ function TripsFromHyderabadPage() {
     "publisher": {
       "@type": "TravelAgency",
       "name": "Blink Adventures India",
-      "url": "https://blinkadventuresindia.com"
+      "url": "https://blink-adventures.vercel.app"
     }
   };
 
@@ -28,13 +28,13 @@ function TripsFromHyderabadPage() {
         "@type": "ListItem",
         "position": 1,
         "name": "Home",
-        "item": "https://blinkadventuresindia.com/"
+        "item": "https://blink-adventures.vercel.app/"
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "Trips from Hyderabad",
-        "item": "https://blinkadventuresindia.com/trips-from-hyderabad"
+        "item": "https://blink-adventures.vercel.app/trips-from-hyderabad"
       }
     ]
   };

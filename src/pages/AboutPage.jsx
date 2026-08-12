@@ -20,7 +20,7 @@ function AboutPage() {
     "publisher": {
       "@type": "TravelAgency",
       "name": "Blink Adventures India",
-      "url": "https://blinkadventuresindia.com"
+      "url": "https://blink-adventures.vercel.app"
     }
   };
 
