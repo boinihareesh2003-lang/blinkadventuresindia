@@ -1,7 +1,8 @@
-import { Outlet, NavLink } from 'react-router-dom';
+import { Outlet, NavLink, Link } from 'react-router-dom';
 import { Menu, X, MapPin, Mail, Phone, Instagram, MessageCircle } from 'lucide-react';
 import logo from '../assets/logo.png';
 import { useEffect, useState } from 'react';
+import { trackEvent } from '../utils/analytics';
 
 const navigation = [
   { name: 'Home', to: '/' },
@@ -59,6 +60,7 @@ function RootLayout() {
           <div className="hidden items-center gap-4 md:flex">
             <a
               href="https://wa.me/918522055081?text=Hello%20Blink%20Adventures%20India%2C%0A%0AI%20want%20to%20book%3A%0A%0ATrip%20Name%3A%20%0ATravel%20Date%3A%20%0ANumber%20Of%20Travelers%3A%20%0A%0APlease%20provide%20details."
+              onClick={() => trackEvent('whatsapp_header_click', 'WhatsApp', 'Header CTA')}
               className="rounded-full bg-[#0A3D7A] px-5 py-3 text-sm font-semibold text-white shadow-soft transition hover:bg-[#104c8f]"
             >
               Book on WhatsApp
@@ -104,6 +106,7 @@ function RootLayout() {
       <div className="fixed bottom-4 right-4 z-50 flex flex-col items-end gap-2 sm:bottom-6 sm:right-6 sm:gap-3">
         <a
           href="https://wa.me/918522055081?text=Hello%20Blink%20Adventures%20India%2C%0A%0AI%20want%20to%20book%20a%20trip.%0A%0APlease%20help%20me%20with%20details."
+          onClick={() => trackEvent('whatsapp_float_click', 'WhatsApp', 'Float Widget')}
           className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_18px_45px_-22px_rgba(37,211,102,0.85)] transition hover:bg-[#1fae57] sm:h-auto sm:w-auto sm:gap-2 sm:px-5 sm:py-3 sm:text-sm"
           aria-label="WhatsApp"
         >
@@ -112,6 +115,7 @@ function RootLayout() {
         </a>
         <a
           href="tel:+918019055081"
+          onClick={() => trackEvent('phone_float_click', 'Engagement', 'Float Widget')}
           className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#0A3D7A] text-white shadow-[0_18px_45px_-22px_rgba(10,61,122,0.7)] transition hover:bg-[#13518f] sm:h-auto sm:w-auto sm:gap-2 sm:px-5 sm:py-3 sm:text-sm"
           aria-label="Call us"
         >
@@ -122,6 +126,7 @@ function RootLayout() {
           href="https://www.instagram.com/blinkadventuresindia"
           target="_blank"
           rel="noreferrer"
+          onClick={() => trackEvent('instagram_float_click', 'Social', 'Float Widget')}
           className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#FFD700] text-[#0A3D7A] shadow-[0_18px_45px_-22px_rgba(255,215,0,0.45)] transition hover:bg-[#ffcd00] sm:h-auto sm:w-auto sm:gap-2 sm:px-5 sm:py-3 sm:text-sm"
           aria-label="Instagram"
         >
@@ -131,7 +136,7 @@ function RootLayout() {
       </div>
 
       <footer className="border-t border-slate-800 bg-[#03152a]/95 text-slate-400">
-        <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 lg:px-8 lg:grid-cols-3">
+        <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 lg:px-8 lg:grid-cols-4">
           <div>
             <p className="text-xl font-semibold text-white">Blink Adventures India</p>
             <p className="mt-3 max-w-md text-sm leading-6 text-slate-400">
@@ -140,12 +145,24 @@ function RootLayout() {
           </div>
 
           <div>
+            <p className="text-sm font-semibold uppercase tracking-[0.24em] text-slate-300">Explore</p>
+            <ul className="mt-4 space-y-3 text-sm text-slate-400">
+              <li><Link to="/trips" className="hover:text-white transition">All Trips</Link></li>
+              <li><Link to="/trips-from-hyderabad" className="hover:text-white transition">Trips from Hyderabad</Link></li>
+              <li><Link to="/weekend-trips-from-hyderabad" className="hover:text-white transition">Weekend Trips</Link></li>
+              <li><Link to="/one-day-trips-from-hyderabad" className="hover:text-white transition">One Day Trips</Link></li>
+              <li><Link to="/trips/telangana" className="hover:text-white transition">Telangana Getaways</Link></li>
+              <li><Link to="/blog" className="hover:text-white transition">Travel Guides & Blog</Link></li>
+            </ul>
+          </div>
+
+          <div>
             <p className="text-sm font-semibold uppercase tracking-[0.24em] text-slate-300">Reach Us</p>
             <ul className="mt-4 space-y-3 text-sm text-slate-400">
               <li className="flex items-center gap-2"><Phone size={16} /><a href="tel:+918019055081" className="hover:text-white">+91 80190 55081</a></li>
               <li className="flex items-center gap-2"><Phone size={16} /><a href="tel:+918522055081" className="hover:text-white">+91 85220 55081</a></li>
               <li className="flex items-center gap-2"><Mail size={16} /><a href="mailto:blinkadventures@gmail.com" className="hover:text-white">blinkadventures@gmail.com</a></li>
-              <li className="flex items-center gap-2"><MapPin size={16} />Ashok Nagar, Ramachandrapuram, Hyderabad, Telangana 502032</li>
+              <li className="flex items-center gap-2"><MapPin size={16} /><span className="leading-6">Ashok Nagar, Ramachandrapuram, Hyderabad, Telangana 502032</span></li>
             </ul>
           </div>
 
@@ -155,11 +172,16 @@ function RootLayout() {
             <div className="mt-6 flex flex-wrap gap-3 text-sm">
               <a
                 href="https://wa.me/918522055081?text=Hello%20Blink%20Adventures%20India%2C%0A%0AI%20want%20to%20book%3A%0A%0ATrip%20Name%3A%20%0ATravel%20Date%3A%20%0ANumber%20Of%20Travelers%3A%20%0A%0APlease%20provide%20details."
+                onClick={() => trackEvent('whatsapp_footer_click', 'WhatsApp', 'Footer CTA')}
                 className="rounded-full bg-[#0A3D7A] px-4 py-2 text-white transition hover:bg-[#13518f]"
               >
                 Chat on WhatsApp
               </a>
-              <a href="tel:+918019055081" className="rounded-full border border-slate-800 px-4 py-2 text-slate-400 transition hover:border-[#FFD700] hover:text-white">
+              <a 
+                href="tel:+918019055081" 
+                onClick={() => trackEvent('phone_footer_click', 'Engagement', 'Footer CTA')}
+                className="rounded-full border border-slate-800 px-4 py-2 text-slate-400 transition hover:border-[#FFD700] hover:text-white"
+              >
                 Call us
               </a>
             </div>

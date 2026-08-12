@@ -7,6 +7,11 @@ import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
 import TripDetailPage from './pages/TripDetailPage';
 import BookingPage from './pages/BookingPage';
+import TelanganaTripsPage from './pages/TelanganaTripsPage';
+import TripsFromHyderabadPage from './pages/TripsFromHyderabadPage';
+import WeekendTripsPage from './pages/WeekendTripsPage';
+import OneDayTripsPage from './pages/OneDayTripsPage';
+import BlogPage from './pages/BlogPage';
 import useScrollToTop from './hooks/useScrollToTop';
 import Dashboard from "./admin/pages/Dashboard";
 import AdminLoginPage from "./admin/pages/AdminLoginPage";
@@ -24,17 +29,18 @@ function App() {
   <Route path="/" element={<RootLayout />}>
     <Route index element={<HomePage />} />
     <Route path="trips" element={<TripsPage />} />
+    <Route path="trips/telangana" element={<TelanganaTripsPage />} />
     <Route path="trips/:tripId" element={<TripDetailPage />} />
+    <Route path="trips-from-hyderabad" element={<TripsFromHyderabadPage />} />
+    <Route path="weekend-trips-from-hyderabad" element={<WeekendTripsPage />} />
+    <Route path="one-day-trips-from-hyderabad" element={<OneDayTripsPage />} />
+    <Route path="blog" element={<BlogPage />} />
     <Route path="booking" element={<BookingPage />} />
     <Route path="gallery" element={<GalleryPage />} />
     <Route path="about" element={<AboutPage />} />
     <Route path="contact" element={<ContactPage />} />
-    <Route path="*" element={<HomePage />} />
     <Route path="admin-login" element={<AdminLoginPage />} />
-
-    
-    
-    
+    <Route path="*" element={<HomePage />} />
   </Route>
 
   {/* Admin Dashboard */}

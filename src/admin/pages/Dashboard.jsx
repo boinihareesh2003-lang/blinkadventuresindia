@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Sidebar from "../components/Sidebar";
+import SEO from "../../components/SEO";
 import "../styles/admin.css";
 import StatCard from "../components/StatCard";
 import Topbar from "../components/Topbar";
@@ -108,6 +109,7 @@ function Dashboard() {
 
   return (
     <div className="admin-layout">
+      <SEO title="Admin Dashboard | Blink Adventures India" robots="noindex, nofollow" />
       <Sidebar />
 
       <main className="admin-content">

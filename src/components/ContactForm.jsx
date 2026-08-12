@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import axios from 'axios';
+import { trackEvent } from '../utils/analytics';
 
 function ContactForm() {
   // State to store form input values
@@ -89,6 +90,7 @@ function ContactForm() {
 
       // If successful, show success message and clear form
       if (response.data.success) {
+        trackEvent('submit_contact_form', 'Form', form.subject);
         setSubmitted(true);
         // Clear form after success
         setForm({

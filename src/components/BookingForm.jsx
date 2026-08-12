@@ -4,6 +4,7 @@ import { Calendar, MapPin, Users, Phone, Mail, MapPinIcon, FileText, ChevronDown
 import { createBooking, fetchTrips } from '../services/bookingService';
 import { useToast } from '../hooks/useToast';
 import { trips as localTrips } from '../utils/tripData';
+import { trackEvent } from '../utils/analytics';
 import Toast from './Toast';
 
 /**
@@ -290,7 +291,7 @@ window.open(
 );
 
 addToast("Booking Submitted Successfully!", "success");
-
+trackEvent('submit_booking_form', 'Form', tripName);
 resetForm();
     } catch (error) {
       addToast(error.message || 'Failed to create booking', 'error', 5000);

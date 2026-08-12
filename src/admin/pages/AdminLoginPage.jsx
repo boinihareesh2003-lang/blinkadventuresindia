@@ -1,5 +1,6 @@
- import { useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import SEO from "../../components/SEO";
 
 function AdminLoginPage() {
   const navigate = useNavigate();
@@ -23,6 +24,7 @@ function AdminLoginPage() {
 
   return (
     <div className="min-h-screen bg-gray-100 flex justify-center items-center px-4">
+      <SEO title="Admin Login | Blink Adventures India" robots="noindex, nofollow" />
       <div className="bg-white rounded-2xl shadow-xl p-10 w-full max-w-md">
 
         {/* Admin Login Heading */}
