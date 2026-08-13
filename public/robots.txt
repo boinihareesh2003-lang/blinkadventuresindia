@@ -1,7 +1,4 @@
 User-agent: *
 Allow: /
 
-Disallow: /admin
-Disallow: /admin-login
-
 Sitemap: https://blink-adventures.vercel.app/sitemap.xml

@@ -1,29 +1,12 @@
 import ContactForm from '../components/ContactForm';
 import SectionHeading from '../components/SectionHeading';
-import SEO from '../components/SEO';
 import { MapPin, Phone, MessageCircle, Instagram } from 'lucide-react';
 import { trackEvent } from '../utils/analytics';
 
 function ContactPage() {
-  const pageSchema = {
-    "@context": "https://schema.org",
-    "@type": "ContactPage",
-    "name": "Contact Blink Adventures India",
-    "description": "Get in touch with Blink Adventures India. Book a tour, request callback, or message us on WhatsApp.",
-    "publisher": {
-      "@type": "TravelAgency",
-      "name": "Blink Adventures India",
-      "url": "https://blink-adventures.vercel.app"
-    }
-  };
-
   return (
     <>
-      <SEO
-        title="Contact Blink Adventures India | Hyderabad Travel & Trips"
-        description="Get in touch with Blink Adventures India. Reach us via phone call, WhatsApp messaging, or email. We are ready to help you plan your next trip from Hyderabad."
-        schema={pageSchema}
-      />
+      <h1 className="sr-only">Contact Blink Adventures India</h1>
 
       <section className="bg-slate-950 py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

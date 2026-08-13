@@ -2,7 +2,6 @@ import { useMemo } from 'react';
 import SectionHeading from '../components/SectionHeading';
 import TripCard from '../components/TripCard';
 import Breadcrumbs from '../components/Breadcrumbs';
-import SEO from '../components/SEO';
 import { trips } from '../utils/tripData';
 
 function WeekendTripsPage() {
@@ -10,45 +9,8 @@ function WeekendTripsPage() {
     return trips.filter((trip) => trip.duration !== '1D');
   }, []);
 
-  const pageSchema = {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Weekend Trips from Hyderabad | Group Travel Packages",
-    "description": "Explore exciting weekend trips from Hyderabad with Blink Adventures India, including curated group tours, nature getaways and destination packages.",
-    "publisher": {
-      "@type": "TravelAgency",
-      "name": "Blink Adventures India",
-      "url": "https://blink-adventures.vercel.app"
-    }
-  };
-
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://blink-adventures.vercel.app/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Weekend Trips",
-        "item": "https://blink-adventures.vercel.app/weekend-trips-from-hyderabad"
-      }
-    ]
-  };
-
   return (
     <>
-      <SEO
-        title="Weekend Trips from Hyderabad | Group Travel Packages | Blink Adventures India"
-        description="Explore exciting weekend trips from Hyderabad with Blink Adventures India. Book group travel packages, beach escapes, mountain treks and hill station tours."
-        schema={[pageSchema, breadcrumbSchema]}
-      />
-
       <section className="bg-slate-950 py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Breadcrumbs items={[{ name: 'Weekend Trips', to: '/weekend-trips-from-hyderabad' }]} />

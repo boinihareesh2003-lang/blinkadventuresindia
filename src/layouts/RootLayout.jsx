@@ -3,6 +3,7 @@ import { Menu, X, MapPin, Mail, Phone, Instagram, MessageCircle } from 'lucide-r
 import logo from '../assets/logo.png';
 import { useEffect, useState } from 'react';
 import { trackEvent } from '../utils/analytics';
+import SEOManager from '../components/SEOManager';
 
 const navigation = [
   { name: 'Home', to: '/' },
@@ -25,6 +26,8 @@ function RootLayout() {
 
   return (
     <div className="min-h-screen bg-[#03152a] text-slate-100">
+      <SEOManager />
+
       <header
         className={`sticky top-0 z-50 transition-all duration-500 ${
           scrolled
@@ -36,7 +39,7 @@ function RootLayout() {
           <NavLink to="/" className="flex items-center">
             <img 
               src={logo} 
-              alt="Blink Adventures" 
+              alt="Blink Adventures India logo" 
               className="h-14 w-14 rounded-full object-cover border-2 border-white/20 shadow-lg sm:h-16 sm:w-16 transition-transform hover:scale-110" 
             />
           </NavLink>

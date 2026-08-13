@@ -1,13 +1,11 @@
 import Sidebar from "../components/Sidebar";
 import Topbar from "../components/Topbar";
-import SEO from "../../components/SEO";
 import "../styles/admin.css";
 import "../styles/settings.css";
 
 function Settings() {
   return (
     <div className="admin-layout">
-      <SEO title="Admin Settings | Blink Adventures India" robots="noindex, nofollow" />
       <Sidebar />
 
       <main className="admin-content">

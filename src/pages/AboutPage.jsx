@@ -1,5 +1,4 @@
 import SectionHeading from '../components/SectionHeading';
-import SEO from '../components/SEO';
 
 const highlights = [
   'Expertly planned weekend and holiday trips',
@@ -12,25 +11,9 @@ const highlights = [
 ];
 
 function AboutPage() {
-  const pageSchema = {
-    "@context": "https://schema.org",
-    "@type": "AboutPage",
-    "name": "About Blink Adventures India",
-    "description": "Learn about Blink Adventures India, a premium travel company based in Hyderabad offering curated group trips and weekend tours.",
-    "publisher": {
-      "@type": "TravelAgency",
-      "name": "Blink Adventures India",
-      "url": "https://blink-adventures.vercel.app"
-    }
-  };
-
   return (
     <>
-      <SEO
-        title="About Blink Adventures India | Hyderabad Travel Company"
-        description="Learn about Blink Adventures India, a premium travel company based in Hyderabad. We offer curated group trips, weekend treks, and adventure tours across India."
-        schema={pageSchema}
-      />
+      <h1 className="sr-only">About Blink Adventures India</h1>
 
       <section className="bg-slate-950 py-20 sm:py-24">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">

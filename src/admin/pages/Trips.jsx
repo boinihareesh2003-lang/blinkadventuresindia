@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import Sidebar from "../components/Sidebar";
 import Topbar from "../components/Topbar";
 import TripForm from "../components/TripForm";
-import SEO from "../../components/SEO";
 import "../styles/admin.css";
 
 function Trips() {
@@ -65,7 +64,6 @@ function Trips() {
 
   return (
     <div className="admin-layout">
-      <SEO title="Admin Trips Management | Blink Adventures India" robots="noindex, nofollow" />
       <Sidebar />
 
       <main className="admin-content">

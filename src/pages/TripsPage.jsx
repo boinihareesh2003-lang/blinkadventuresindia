@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react';
 import SectionHeading from '../components/SectionHeading';
 import TripCard from '../components/TripCard';
-import SEO from '../components/SEO';
 import { categories, trips } from '../utils/tripData';
 
 function TripsPage() {
@@ -12,25 +11,9 @@ function TripsPage() {
     return trips.filter((trip) => trip.category === activeCategory);
   }, [activeCategory]);
 
-  const pageSchema = {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Travel Packages & Group Trips from Hyderabad | Blink Adventures India",
-    "description": "Explore upcoming group trips, weekend getaways, one-day trips and holiday packages from Hyderabad with Blink Adventures India.",
-    "publisher": {
-      "@type": "TravelAgency",
-      "name": "Blink Adventures India",
-      "url": "https://blink-adventures.vercel.app"
-    }
-  };
-
   return (
     <>
-      <SEO
-        title="Travel Packages & Group Trips from Hyderabad | Blink Adventures India"
-        description="Explore upcoming group trips, weekend getaways, one-day trips and holiday packages from Hyderabad with Blink Adventures India. Book your adventure today."
-        schema={pageSchema}
-      />
+      <h1 className="sr-only">Travel Packages by Blink Adventures India</h1>
 
       <section className="bg-slate-950 py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

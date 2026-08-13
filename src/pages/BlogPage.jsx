@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import SectionHeading from '../components/SectionHeading';
 import Breadcrumbs from '../components/Breadcrumbs';
-import SEO from '../components/SEO';
 
 const articles = [
   {
@@ -115,44 +114,9 @@ const articles = [
 function BlogPage() {
   const [selectedArticle, setSelectedArticle] = useState(null);
 
-  const pageSchema = {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Blink Adventures Blog | Hyderabad Travel Guides",
-    "description": "Read curated weekend travel guides, trip itineraries and travel tips from Hyderabad to destinations across India.",
-    "publisher": {
-      "@type": "TravelAgency",
-      "name": "Blink Adventures India",
-      "url": "https://blink-adventures.vercel.app"
-    }
-  };
-
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://blink-adventures.vercel.app/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Blog",
-        "item": "https://blink-adventures.vercel.app/blog"
-      }
-    ]
-  };
-
   return (
     <>
-      <SEO
-        title="Blink Adventures India Blog | Travel Guides & Itineraries from Hyderabad"
-        description="Explore travel guides, itineraries, weekend trip ideas and travel packages starting from Hyderabad to Coorg, Gokarna, Kerala, and Telangana destinations."
-        schema={[pageSchema, breadcrumbSchema]}
-      />
+      {!selectedArticle && <h1 className="sr-only">Blink Adventures India Travel Blog</h1>}
 
       <section className="bg-slate-950 py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

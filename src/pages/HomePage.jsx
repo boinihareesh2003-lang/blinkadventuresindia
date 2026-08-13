@@ -7,7 +7,6 @@ import TripCard from '../components/TripCard';
 import StatsGrid from '../components/StatsGrid';
 import FeaturePill from '../components/FeaturePill';
 import TestimonialCard from '../components/TestimonialCard';
-import SEO from '../components/SEO';
 import { trips } from '../utils/tripData';
 import { trackEvent } from '../utils/analytics';
 
@@ -139,33 +138,8 @@ function HomePage() {
     }
   };
 
-  const businessSchema = {
-    "@context": "https://schema.org",
-    "@type": "TravelAgency",
-    "name": "Blink Adventures India",
-    "url": "https://blink-adventures.vercel.app",
-    "logo": "https://blink-adventures.vercel.app/favicon.png",
-    "description": "Blink Adventures India offers curated group trips, weekend getaways, one-day trips and travel packages from Hyderabad to Telangana, Karnataka, Kerala, Goa, Kashmir, Himachal Pradesh and other destinations across India.",
-    "telephone": "+918522055081",
-    "priceRange": "$$",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Ashok Nagar, Ramachandrapuram",
-      "addressLocality": "Hyderabad",
-      "addressRegion": "Telangana",
-      "postalCode": "502032",
-      "addressCountry": "IN"
-    }
-  };
-
   return (
     <div className="overflow-hidden">
-      <SEO
-        title="Blink Adventures India | Trips & Travel Packages from Hyderabad"
-        description="Blink Adventures India offers curated group trips, weekend getaways, one-day trips and travel packages from Hyderabad to Telangana, Karnataka, Kerala, Goa, Kashmir, Himachal Pradesh and other destinations across India."
-        schema={businessSchema}
-      />
-
       <section className="relative overflow-hidden bg-slate-950 py-20 sm:py-24">
         <div className="absolute inset-x-0 top-0 h-80 bg-hero-layer" />
         <div className="marquee-container bg-[#0B3A6E] border-y border-[#FFC107]/20 py-2">

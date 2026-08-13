@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import Sidebar from "../components/Sidebar";
 import Topbar from "../components/Topbar";
 import BookingModal from "../components/BookingModal";
-import SEO from "../../components/SEO";
 import "../styles/admin.css";
 import { exportBookingsToExcel } from "../utils/exportBookings";
 
@@ -64,7 +63,6 @@ const updateStatus = async (id, status) => {
 };
   return (
     <div className="admin-layout">
-      <SEO title="Admin Bookings | Blink Adventures India" robots="noindex, nofollow" />
       <Sidebar />
 
       <main className="admin-content">

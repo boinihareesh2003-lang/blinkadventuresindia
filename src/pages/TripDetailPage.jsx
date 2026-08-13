@@ -3,7 +3,6 @@ import { useParams, Link } from 'react-router-dom';
 import { ChevronLeft, Info, MapPin, ArrowRight } from 'lucide-react';
 import { trips } from '../utils/tripData';
 import SectionHeading from '../components/SectionHeading';
-import SEO from '../components/SEO';
 import Breadcrumbs from '../components/Breadcrumbs';
 import { trackEvent } from '../utils/analytics';
 
@@ -35,7 +34,6 @@ function TripDetailPage() {
   if (!trip) {
     return (
       <section className="bg-slate-950 py-24">
-        <SEO title="Trip Not Found | Blink Adventures India" robots="noindex, nofollow" />
         <div className="mx-auto max-w-5xl px-4 text-center text-slate-300 sm:px-6 lg:px-8">
           <h2 className="text-3xl font-semibold text-white">Trip not found</h2>
           <p className="mt-4">Please return to the trips page to select a different adventure.</p>
@@ -47,66 +45,8 @@ function TripDetailPage() {
     );
   }
 
-  // Create Product / Offer Structured Data
-  const productPrice = parseFloat(trip.price.replace(/[^\d]/g, ''));
-  const tripSchema = {
-    "@context": "https://schema.org/",
-    "@type": "Product",
-    "name": trip.title,
-    "image": `https://blink-adventures.vercel.app${trip.image.startsWith('http') ? '' : ''}${trip.image}`,
-    "description": trip.subtitle || trip.about,
-    "brand": {
-      "@type": "Brand",
-      "name": "Blink Adventures India"
-    },
-    "offers": {
-      "@type": "Offer",
-      "priceCurrency": "INR",
-      "price": productPrice || 0,
-      "itemCondition": "https://schema.org/NewCondition",
-      "availability": "https://schema.org/InStock",
-      "url": `https://blink-adventures.vercel.app/trips/${tripId}`
-    }
-  };
-
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://blink-adventures.vercel.app/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Trips",
-        "item": "https://blink-adventures.vercel.app/trips"
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": trip.title,
-        "item": `https://blink-adventures.vercel.app/trips/${tripId}`
-      }
-    ]
-  };
-
-  // Generate page metadata based on trip data
-  const metaTitle = `${trip.title} Trip from Hyderabad | Blink Adventures India`;
-  const metaDescription = `Book the ${trip.title} from Hyderabad with Blink Adventures India. Explore scenic views, local sightseeing and adventure itineraries on a curated group tour.`;
-
   return (
     <>
-      <SEO
-        title={metaTitle}
-        description={metaDescription}
-        ogImage={trip.image.startsWith('http') ? trip.image : `https://blink-adventures.vercel.app${trip.image}`}
-        schema={[tripSchema, breadcrumbSchema]}
-      />
-
       <section className="bg-slate-950 py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Breadcrumbs items={[{ name: 'Trips', to: '/trips' }, { name: trip.title, to: `/trips/${tripId}` }]} />
@@ -228,7 +168,6 @@ function TripDetailPage() {
                 <p className="mt-4 text-lg font-semibold text-white">{trip.location}</p>
               </div>
 
-              {/* Related Trips Block for Internal Linking */}
               <div className="rounded-[2rem] border border-slate-800 bg-slate-900/90 p-8 space-y-6">
                 <p className="text-sm uppercase tracking-[0.24em] text-[#FF9800]">Other Popular Trips</p>
                 <div className="space-y-4">
