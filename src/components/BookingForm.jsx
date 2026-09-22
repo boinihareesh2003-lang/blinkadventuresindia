@@ -1,10 +1,10 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Calendar, MapPin, Users, Phone, Mail, MapPinIcon, FileText, ChevronDown, Loader } from 'lucide-react';
-import { createBooking, fetchTrips } from '../services/bookingService';
 import { useToast } from '../hooks/useToast';
 import { trips as localTrips } from '../utils/tripData';
 import { trackEvent } from '../utils/analytics';
+import { openWhatsApp } from '../utils/whatsapp';
 import Toast from './Toast';
 
 /**
@@ -36,8 +36,14 @@ function BookingForm() {
   const [loading, setLoading] = useState(false);
 
   // Trips list for dropdown
-  const [trips, setTrips] = useState([]);
-  const [loadingTrips, setLoadingTrips] = useState(true);
+  const [trips] = useState(() => localTrips.map((trip) => ({
+    _id: trip.id,
+    title: trip.title,
+    location: trip.location,
+    price: trip.price,
+    slug: trip.id
+  })));
+  const [whatsappUrl, setWhatsappUrl] = useState('');
 
   // Toast notifications
   const { toasts, addToast, removeToast } = useToast();
@@ -90,72 +96,6 @@ function BookingForm() {
   };
 
   // ============ EFFECTS ============
-
-  /**
-   * Fetch available trips when component mounts and handle query pre-selection
-   */
-  useEffect(() => {
-    const loadTrips = async () => {
-      try {
-        setLoadingTrips(true);
-        const tripsData = await fetchTrips();
-        let finalTrips = [];
-
-        if (tripsData && tripsData.length > 0) {
-          finalTrips = tripsData;
-        } else {
-          // Fallback to local static data formatted like database documents
-          console.log('No trips returned from API, using local trips fallback');
-          finalTrips = localTrips.map(t => ({
-            _id: t.id,
-            title: t.title,
-            location: t.location,
-            price: t.price,
-            slug: t.id
-          }));
-        }
-
-        setTrips(finalTrips);
-
-        // Pre-select destination from query param
-        if (queryTripId) {
-          const matchedTrip = finalTrips.find(t => t.slug === queryTripId || t._id === queryTripId);
-          if (matchedTrip) {
-            setFormData(prev => ({
-              ...prev,
-              destination: matchedTrip._id
-            }));
-          }
-        }
-      } catch (error) {
-        console.error('Error loading trips from API, falling back to local data:', error);
-        const fallbackTrips = localTrips.map(t => ({
-          _id: t.id,
-          title: t.title,
-          location: t.location,
-          price: t.price,
-          slug: t.id
-        }));
-        
-        setTrips(fallbackTrips);
-        
-        if (queryTripId) {
-          const matchedTrip = fallbackTrips.find(t => t.slug === queryTripId || t._id === queryTripId);
-          if (matchedTrip) {
-            setFormData(prev => ({
-              ...prev,
-              destination: matchedTrip._id
-            }));
-          }
-        }
-        addToast('Using offline destination list (Backend not reachable)', 'info', 5000);
-      } finally {
-        setLoadingTrips(false);
-      }
-    };
-
-    loadTrips();
-  }, [queryTripId]);
 
   // ============ VALIDATION LOGIC ============
 
@@ -231,7 +171,7 @@ function BookingForm() {
 
   /**
    * Handle form submission
-   * Validates and sends data to backend
+  * Validates and opens WhatsApp with the booking details
    */
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -244,61 +184,41 @@ function BookingForm() {
 
     setLoading(true);
 
-    try {
-      const bookingData = {
-  fullName: formData.fullName,
-  phone: formData.phone,
-  email: formData.email,
-  destination: formData.destination,
-  travelDate: formData.travelDate,
-  numberOfTravelers: parseInt(formData.numberOfTravelers),
-  pickupLocation: formData.pickupLocation,
-  specialRequests: formData.specialRequests,
-};
+    const selectedTrip = trips.find((trip) => trip._id === formData.destination);
+    const tripName = selectedTrip ? selectedTrip.title : 'Trip';
+    const total = calculateTotalAmount();
+    const whatsappMessage = `Hello Blink Adventures India,
 
-    await createBooking(bookingData);
+I would like to book a trip.
 
-const selectedTrip = trips.find(
-  (trip) => trip._id === formData.destination
-);
+Trip: ${tripName}
+Travelers: ${formData.numberOfTravelers}
+Travel Date: ${formData.travelDate}
+Pickup Location: ${formData.pickupLocation}
 
-const tripName = selectedTrip ? selectedTrip.title : "Trip";
+Customer Details:
+Name: ${formData.fullName}
+Phone: ${formData.phone}
+Email: ${formData.email}
 
-const whatsappMessage = `
-*New Booking Request*
+Special Requests:
+${formData.specialRequests || 'None'}
 
-👤 Name: ${formData.fullName}
+Estimated Total: ₹${total.toLocaleString('en-IN')}
 
-📞 Phone: ${formData.phone}
+Please confirm the availability and booking details.`;
+    const result = openWhatsApp(whatsappMessage);
 
-📧 Email: ${formData.email}
-
-🏕 Trip: ${tripName}
-
-📅 Travel Date: ${formData.travelDate}
-
-👥 Travelers: ${formData.numberOfTravelers}
-
-📍 Pickup: ${formData.pickupLocation}
-
-📝 Special Requests:
-${formData.specialRequests || "None"}
-`;
-
-window.open(
-`https://wa.me/918522055081?text=${encodeURIComponent(whatsappMessage)}`,
-"_blank"
-);
-
-addToast("Booking Submitted Successfully!", "success");
-trackEvent('submit_booking_form', 'Form', tripName);
-resetForm();
-    } catch (error) {
-      addToast(error.message || 'Failed to create booking', 'error', 5000);
-      console.error('Booking error:', error);
-    } finally {
-      setLoading(false);
-    }
+    setWhatsappUrl(result.opened ? '' : result.url);
+    addToast(
+      result.opened
+        ? 'WhatsApp opened with your booking. Please send the message to complete your enquiry.'
+        : 'WhatsApp could not be opened automatically. Use the link below to continue.',
+      'success'
+    );
+    trackEvent('submit_booking_form', 'Form', tripName);
+    resetForm();
+    setLoading(false);
   };
 
   /**
@@ -459,7 +379,7 @@ resetForm();
                   name="destination"
                   value={formData.destination}
                   onChange={handleChange}
-                  disabled={loading || loadingTrips}
+                  disabled={loading}
                   className={`w-full rounded-xl border-2 bg-slate-950 pl-11 pr-10 py-3 text-sm text-white outline-none transition appearance-none cursor-pointer ${
                     errors.destination
                       ? 'border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-500/20'
@@ -467,7 +387,7 @@ resetForm();
                   } disabled:opacity-50 disabled:cursor-not-allowed`}
                 >
                   <option value="">
-                    {loadingTrips ? 'Loading destinations...' : 'Select a destination'}
+                    Select a destination
                   </option>
                   {trips.map((trip) => (
                     <option key={trip._id} value={trip._id}>
@@ -634,6 +554,17 @@ resetForm();
                 </>
               )}
             </button>
+
+            {whatsappUrl && (
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="block text-center text-sm text-[#FFB74D] underline"
+              >
+                Open WhatsApp manually
+              </a>
+            )}
 
             {/* Form Info */}
             <p className="text-xs text-center text-slate-500">

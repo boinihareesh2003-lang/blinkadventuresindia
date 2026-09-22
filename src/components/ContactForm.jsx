@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import axios from 'axios';
 import { trackEvent } from '../utils/analytics';
+import { openWhatsApp } from '../utils/whatsapp';
 
 function ContactForm() {
   // State to store form input values
@@ -16,6 +16,7 @@ function ContactForm() {
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState('');
+  const [whatsappUrl, setWhatsappUrl] = useState('');
 
   /**
    * Handle input change - updates form state as user types
@@ -64,10 +65,10 @@ function ContactForm() {
   };
 
   /**
-   * Handle form submission - sends data to backend API
+  * Handle form submission - opens WhatsApp with the enquiry details
    * @param {Event} event - Form submit event
    */
-  const handleSubmit = async (event) => {
+  const handleSubmit = (event) => {
     event.preventDefault();
 
     // Validate form before submitting
@@ -75,44 +76,26 @@ function ContactForm() {
       return;
     }
 
-    setLoading(true);
     setError('');
 
-    try {
-      // Send form data to backend API
-      const response = await axios.post('http://localhost:5000/api/contacts', {
-        name: form.name,
-        email: form.email,
-        phone: form.phone,
-        subject: form.subject,
-        message: form.message
-      });
+    const message = `Hello Blink Adventures India,
 
-      // If successful, show success message and clear form
-      if (response.data.success) {
-        trackEvent('submit_contact_form', 'Form', form.subject);
-        setSubmitted(true);
-        // Clear form after success
-        setForm({
-          name: '',
-          email: '',
-          phone: '',
-          subject: '',
-          message: ''
-        });
-        // Hide success message after 5 seconds
-        setTimeout(() => {
-          setSubmitted(false);
-        }, 5000);
-      }
-    } catch (err) {
-      // Show error message if request fails
-      const errorMessage = err.response?.data?.message || 'Failed to send message. Please try again.';
-      setError(errorMessage);
-      console.error('Error submitting form:', err);
-    } finally {
-      setLoading(false);
-    }
+I have a travel enquiry.
+
+Name: ${form.name}
+Phone: ${form.phone}
+Email: ${form.email}
+Subject: ${form.subject}
+Message: ${form.message}
+
+Please contact me regarding this enquiry.`;
+    const result = openWhatsApp(message);
+
+    setWhatsappUrl(result.opened ? '' : result.url);
+    setSubmitted(true);
+    trackEvent('submit_contact_form', 'Form', form.subject);
+    setForm({ name: '', email: '', phone: '', subject: '', message: '' });
+    setTimeout(() => setSubmitted(false), 5000);
   };
 
   return (
@@ -206,7 +189,14 @@ function ContactForm() {
         {submitted && (
           <div className="rounded-3xl border border-green-500/20 bg-green-500/10 px-4 py-3 text-sm text-green-200 flex items-start gap-3">
             <span className="text-lg">✓</span>
-            <span>Thank you! Your message has been received. We will get back to you soon.</span>
+            <span>
+              WhatsApp opened with your message. Please send it to complete your enquiry.
+              {whatsappUrl && (
+                <a href={whatsappUrl} target="_blank" rel="noreferrer" className="mt-1 block underline">
+                  Open WhatsApp manually
+                </a>
+              )}
+            </span>
           </div>
         )}
 

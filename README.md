@@ -24,6 +24,9 @@ A production-ready React + Vite recreation of the Blink Adventures India travel 
 
 This project is ready to deploy directly to Vercel, Netlify, Hostinger, or GitHub Pages.
 
+Set `VITE_API_URL` to the deployed backend API URL before building. For local development,
+copy `.env.example` to `.env` and run the backend on port 5000.
+
 ## Structure
 
 - `src/`
