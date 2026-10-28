@@ -20,17 +20,6 @@ function AboutPage() {
           <div className="space-y-8 lg:space-y-10">
             <div className="space-y-6">
               <SectionHeading title="About Blink Adventures India" subtitle="Join us and discover India one adventure at a time." />
-
-              <div className="mx-auto max-w-2xl overflow-hidden rounded-[2.5rem] border border-slate-800 bg-slate-900/95 p-4 shadow-glow sm:p-6">
-                <img
-                  src="https://res.cloudinary.com/dkljamgzd/image/upload/f_auto,q_auto/founder_fxwzgz"
-                  alt="Blink Adventures India founder and team - travel experience organizers"
-                  loading="lazy"
-                  width={600}
-                  height={400}
-                  className="w-full rounded-[1.5rem] object-contain"
-                />
-              </div>
             </div>
 
             <div className="rounded-[2.5rem] border border-slate-800 bg-slate-900/95 p-6 shadow-glow sm:p-8">
